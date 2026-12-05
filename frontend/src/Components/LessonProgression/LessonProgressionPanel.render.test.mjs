@@ -140,6 +140,8 @@ test("map presents one authoritative next action separately from the selected re
   assert.match(pageSource, /model=\{mapViewModel\.nextStep\.progression\}/);
   assert.match(pageSource, /showAction/);
   assert.match(pageSource, /showContinue=\{false\}/);
+  assert.match(pageSource, /<h1 className=\{styles\.srOnly\}>Tutorial curriculum map<\/h1>/);
+  assert.match(mapCss, /\.srOnly\s*\{[^}]*clip-path:\s*inset\(50%\)/s);
   assert.doesNotMatch(pageSource, /continueRoute/);
   assert.doesNotMatch(pageSource, /\} journey`/);
   assert.match(panelCss, /grid-template-columns:\s*minmax\(140px, auto\) minmax\(0, 1fr\) auto/);

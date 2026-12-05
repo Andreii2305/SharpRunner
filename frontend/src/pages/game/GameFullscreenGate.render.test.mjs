@@ -38,11 +38,11 @@ test("production gate presents the required warning, counter, and explicit actio
 
   assert.match(html, /role="dialog"/);
   assert.match(html, /aria-modal="true"/);
-  assert.match(html, /Please enter fullscreen to continue playing\./);
+  assert.match(html, /Enter fullscreen to continue\./);
   assert.match(html, /Tab changes/);
   assert.match(html, /0/);
   assert.match(html, /Fullscreen exits and leaving the game tab are included\./);
-  assert.match(html, />Continue</);
+  assert.match(html, />Enter fullscreen</);
   assert.match(html, />Leave level</);
 });
 
@@ -133,13 +133,15 @@ test("GamePage wires the gate to every gameplay pause foundation", async () => {
 });
 
 test("game dialogs opt into the fullscreen boundary without changing shared defaults", async () => {
-  const [confirmModal, tutorial] = await Promise.all([
+  const [confirmModal, dialogShell, tutorial] = await Promise.all([
     readFile(new URL("../../Components/ConfirmModal/ConfirmModal.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../../Components/DialogShell/DialogShell.jsx", import.meta.url), "utf8"),
     readFile(new URL("./tutorial/GameTutorial.jsx", import.meta.url), "utf8"),
   ]);
 
-  assert.match(confirmModal, /portalTarget \?\? document\.body/);
+  assert.match(confirmModal, /portalTarget=\{portalTarget\}/);
   assert.match(confirmModal, /restoreFocusOnClose = true/);
+  assert.match(dialogShell, /portalTarget \?\? document\.body/);
   assert.match(tutorial, /portalTarget \?\? document\.body/);
   assert.match(tutorial, /disableRootInert = false/);
   assert.match(tutorial, /restoreFocusOnClose = true/);

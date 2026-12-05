@@ -1,0 +1,160 @@
+:root {
+  /* Brand and semantic color roles */
+  --sr-color-brand-navy: #0b1f33;
+  --sr-color-brand-blue: #1769aa;
+  --sr-color-brand-blue-hover: #12598f;
+  --sr-color-brand-blue-active: #0f4c7a;
+  --sr-color-brand-cyan: #217fc2;
+  --sr-color-brand-teal: #0e7490;
+  --sr-color-brand-yellow: #f8c84b;
+
+  --sr-color-canvas: #f4f7f9;
+  --sr-color-surface: #ffffff;
+  --sr-color-surface-subtle: #f8fbfd;
+  --sr-color-surface-elevated: #ffffff;
+  --sr-color-text: #0b1f33;
+  --sr-color-text-secondary: #526779;
+  --sr-color-text-muted: #66788a;
+  --sr-color-text-inverse: #ffffff;
+  --sr-color-border-subtle: #dce9f0;
+  --sr-color-border-strong: #aebfcb;
+
+  --sr-color-action-primary: #1769aa;
+  --sr-color-action-primary-hover: #12598f;
+  --sr-color-action-primary-active: #0f4c7a;
+  --sr-color-action-secondary: #0e7490;
+  --sr-color-action-secondary-hover: #0b6178;
+  --sr-color-action-secondary-active: #094f62;
+  --sr-color-action-tertiary-hover: #eef7fb;
+  --sr-color-action-destructive: #c92a2a;
+  --sr-color-action-destructive-hover: #ad2020;
+  --sr-color-action-destructive-active: #8f1b1b;
+  --sr-color-focus: #217fc2;
+
+  --sr-color-disabled-surface: #e7edf1;
+  --sr-color-disabled-text: #71808d;
+  --sr-color-disabled-border: #c8d3db;
+
+  --sr-color-success: #087f5b;
+  --sr-color-success-surface: #e9f7f1;
+  --sr-color-success-border: #93cfba;
+  --sr-color-warning: #8a5200;
+  --sr-color-warning-surface: #fff5dc;
+  --sr-color-warning-border: #e5bd65;
+  --sr-color-error: #c92a2a;
+  --sr-color-error-surface: #fff0f0;
+  --sr-color-error-border: #e7aaaa;
+  --sr-color-info: #1769aa;
+  --sr-color-info-surface: #eef7fb;
+  --sr-color-info-border: #9dcfe3;
+
+  --sr-color-reward-xp: #7a5700;
+  --sr-color-reward-xp-surface: #fff4c9;
+  --sr-color-grade-strong: #087f5b;
+  --sr-color-grade-developing: #8a5200;
+  --sr-color-grade-needs-support: #c92a2a;
+  --sr-color-game-correct: #087f5b;
+  --sr-color-game-incorrect: #c92a2a;
+  --sr-color-game-hint: #1769aa;
+  --sr-color-game-locked: #66788a;
+
+  /* Compatibility roles preserve current game and map button treatments. */
+  --sr-color-legacy-action: #26547c;
+  --sr-color-legacy-action-surface: #fffcf9;
+
+  /* Font families are available for incremental, scoped adoption. */
+  --sr-font-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sr-font-code: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --sr-font-brand: "Montserrat", system-ui, sans-serif;
+  --sr-font-map-story: Georgia, "Times New Roman", serif;
+
+  --sr-font-size-caption: 0.75rem;
+  --sr-font-size-label: 0.8125rem;
+  --sr-font-size-body-sm: 0.875rem;
+  --sr-font-size-body: 1rem;
+  --sr-font-size-component-title: 1.125rem;
+  --sr-font-size-section-title: 1.375rem;
+  --sr-font-size-page-title: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --sr-line-height-tight: 1.25;
+  --sr-line-height-heading: 1.35;
+  --sr-line-height-body: 1.6;
+  --sr-font-weight-regular: 400;
+  --sr-font-weight-medium: 500;
+  --sr-font-weight-semibold: 600;
+  --sr-font-weight-bold: 700;
+
+  /* Four-pixel spacing scale */
+  --sr-space-1: 0.25rem;
+  --sr-space-2: 0.5rem;
+  --sr-space-3: 0.75rem;
+  --sr-space-4: 1rem;
+  --sr-space-5: 1.25rem;
+  --sr-space-6: 1.5rem;
+  --sr-space-8: 2rem;
+  --sr-space-10: 2.5rem;
+  --sr-space-12: 3rem;
+  --sr-space-16: 4rem;
+  --sr-space-24: 6rem;
+
+  --sr-border-width: 1px;
+  --sr-border-width-strong: 2px;
+  --sr-radius-control-sm: 0.375rem;
+  --sr-radius-control: 0.5rem;
+  --sr-radius-surface-sm: 0.5rem;
+  --sr-radius-surface: 0.75rem;
+  --sr-radius-dialog: 0.875rem;
+  --sr-radius-special: 1.5rem;
+  --sr-radius-pill: 999px;
+
+  --sr-shadow-raised: 0 2px 8px rgba(11, 31, 51, 0.1);
+  --sr-shadow-overlay: 0 16px 40px rgba(11, 31, 51, 0.2);
+
+  --sr-motion-fast: 120ms;
+  --sr-motion-standard: 180ms;
+  --sr-motion-slow: 240ms;
+  --sr-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --sr-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --sr-focus-width: 3px;
+  --sr-focus-offset: 2px;
+  --sr-focus-ring: 0 0 0 var(--sr-focus-width) rgba(33, 127, 194, 0.32);
+
+  --sr-control-height-preferred: 2.75rem;
+  --sr-content-reading: 45rem;
+  --sr-content-standard: 72.5rem;
+  --sr-content-wide: 90rem;
+  --sr-page-gutter: clamp(1rem, 3vw, 2rem);
+  --sr-breakpoint-compact: 30rem;
+  --sr-breakpoint-tablet: 48rem;
+  --sr-breakpoint-desktop: 64rem;
+}
+
+/* Opt-in theme only. It does not leak into public, student, teacher, or admin UI. */
+[data-sr-theme="developer"] {
+  --sr-color-canvas: #0d1117;
+  --sr-color-surface: #161b22;
+  --sr-color-surface-subtle: #1c2330;
+  --sr-color-surface-elevated: #202938;
+  --sr-color-text: #e6edf3;
+  --sr-color-text-secondary: #a9bac8;
+  --sr-color-text-muted: #90a4b5;
+  --sr-color-border-subtle: #2a3444;
+  --sr-color-border-strong: #4b6075;
+  --sr-color-action-primary: #79b4ff;
+  --sr-color-action-primary-hover: #9ac7ff;
+  --sr-color-action-primary-active: #b7d7ff;
+  --sr-color-focus: #79b4ff;
+  --sr-color-disabled-surface: #222d3b;
+  --sr-color-disabled-text: #7d8fa0;
+  --sr-color-disabled-border: #36465a;
+  --sr-shadow-raised: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --sr-shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sr-motion-fast: 1ms;
+    --sr-motion-standard: 1ms;
+    --sr-motion-slow: 1ms;
+  }
+}

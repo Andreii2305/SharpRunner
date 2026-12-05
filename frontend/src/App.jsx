@@ -46,6 +46,12 @@ const gameRouteFallback = (
   </div>
 );
 
+const appRouteFallback = (
+  <div role="status" aria-live="polite" style={{ padding: "2rem", textAlign: "center" }}>
+    Loading page...
+  </div>
+);
+
 /* Convenience wrapper so teacher routes stay DRY */
 function TeacherRoute({ children }) {
   return (
@@ -59,7 +65,7 @@ function App() {
   return (
     <ToastProvider>
     <BrowserRouter>
-      <Suspense fallback={gameRouteFallback}>
+      <Suspense fallback={appRouteFallback}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
 

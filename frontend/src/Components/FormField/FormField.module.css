@@ -1,0 +1,141 @@
+.field {
+  display: grid;
+  gap: var(--sr-space-2, 8px);
+  color: var(--sr-color-text, #0b1f33);
+  font-family: var(--sr-font-ui, system-ui, sans-serif);
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sr-space-2, 8px);
+}
+
+.label {
+  font-size: var(--sr-font-size-label, 0.8125rem);
+  font-weight: var(--sr-font-weight-semibold, 600);
+  line-height: var(--sr-line-height-heading, 1.35);
+}
+
+.requirement {
+  color: var(--sr-color-text-muted, #66788a);
+  font-size: var(--sr-font-size-caption, 0.75rem);
+  line-height: var(--sr-line-height-body, 1.6);
+}
+
+.controlFrame {
+  display: flex;
+  align-items: center;
+  min-height: var(--sr-control-height-preferred, 44px);
+  overflow: hidden;
+  color: var(--sr-color-text, #0b1f33);
+  background: var(--sr-color-surface, #ffffff);
+  border: var(--sr-border-width, 1px) solid var(--sr-color-border-strong, #aebfcb);
+  border-radius: var(--sr-radius-control, 8px);
+  transition:
+    border-color var(--sr-motion-fast, 120ms) var(--sr-ease-standard, ease),
+    box-shadow var(--sr-motion-fast, 120ms) var(--sr-ease-standard, ease);
+}
+
+.controlFrame:focus-within {
+  border-color: var(--sr-color-focus, #217fc2);
+  box-shadow: var(--sr-focus-ring, 0 0 0 3px rgba(33, 127, 194, 0.32));
+}
+
+.control {
+  min-width: 0;
+  width: 100%;
+  min-height: calc(var(--sr-control-height-preferred, 44px) - 2px);
+  box-sizing: border-box;
+  padding: var(--sr-space-2, 8px) var(--sr-space-3, 12px);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  font: inherit;
+  line-height: var(--sr-line-height-heading, 1.35);
+}
+
+textarea.control {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+select.control {
+  cursor: pointer;
+}
+
+.leading,
+.trailing {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--sr-control-height-preferred, 44px);
+  color: var(--sr-color-text-secondary, #526779);
+}
+
+.leading {
+  padding-left: var(--sr-space-1, 4px);
+}
+
+.trailing {
+  padding-right: var(--sr-space-1, 4px);
+}
+
+.leading > button,
+.trailing > button {
+  min-width: var(--sr-control-height-preferred, 44px);
+  min-height: var(--sr-control-height-preferred, 44px);
+}
+
+.leading + .control {
+  padding-left: 0;
+}
+
+.control:has(+ .trailing) {
+  padding-right: 0;
+}
+
+.helper,
+.error {
+  font-size: var(--sr-font-size-caption, 0.75rem);
+  line-height: var(--sr-line-height-body, 1.6);
+}
+
+.helper {
+  color: var(--sr-color-text-secondary, #526779);
+}
+
+.error {
+  color: var(--sr-color-error, #c92a2a);
+  font-weight: var(--sr-font-weight-medium, 500);
+}
+
+.invalid .controlFrame {
+  border-color: var(--sr-color-error, #c92a2a);
+}
+
+.invalid .controlFrame:focus-within {
+  box-shadow: 0 0 0 var(--sr-focus-width, 3px) rgba(201, 42, 42, 0.22);
+}
+
+.disabled .controlFrame {
+  color: var(--sr-color-disabled-text, #71808d);
+  background: var(--sr-color-disabled-surface, #e7edf1);
+  border-color: var(--sr-color-disabled-border, #c8d3db);
+  cursor: not-allowed;
+}
+
+.disabled .control,
+.disabled .leading,
+.disabled .trailing {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controlFrame {
+    transition-duration: 1ms;
+  }
+}

@@ -10,7 +10,12 @@
     justify-content: center;
     white-space: nowrap;
     line-height: 1;
-    transition: all 0.2s ease-in-out;
+    gap: var(--sr-space-2, 8px);
+    transition:
+      background-color var(--sr-motion-standard, 180ms) var(--sr-ease-standard, ease-in-out),
+      border-color var(--sr-motion-standard, 180ms) var(--sr-ease-standard, ease-in-out),
+      color var(--sr-motion-standard, 180ms) var(--sr-ease-standard, ease-in-out),
+      box-shadow var(--sr-motion-standard, 180ms) var(--sr-ease-standard, ease-in-out);
 }
 
 .sm {
@@ -34,23 +39,60 @@
 }
 
 .primary {
-  background-color: #26547c;
+  background-color: var(--sr-color-legacy-action, #26547c);
   color: white;
   border: none;
 }
 
 .primary:hover {
-  background-color: #26547c;
+  background-color: var(--sr-color-legacy-action, #26547c);
 }
 
 .outline {
   background-color: transparent;
-  color: #26547c;
-  border: 2px solid #26547c;
+  color: var(--sr-color-legacy-action, #26547c);
+  border: 2px solid var(--sr-color-legacy-action, #26547c);
 }
 
 .outline:hover {
-  background-color: #fffcf9;
+  background-color: var(--sr-color-legacy-action-surface, #fffcf9);
+}
+
+.secondary {
+  color: var(--sr-color-action-primary, #1769aa);
+  background-color: var(--sr-color-info-surface, #eef7fb);
+  border: var(--sr-border-width, 1px) solid var(--sr-color-info-border, #9dcfe3);
+  border-radius: var(--sr-radius-control, 8px);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: #dceff7;
+  border-color: var(--sr-color-action-primary, #1769aa);
+}
+
+.tertiary,
+.ghost {
+  color: var(--sr-color-action-primary, #1769aa);
+  background-color: transparent;
+  border: var(--sr-border-width, 1px) solid transparent;
+  border-radius: var(--sr-radius-control, 8px);
+}
+
+.tertiary:hover:not(:disabled),
+.ghost:hover:not(:disabled) {
+  background-color: var(--sr-color-action-tertiary-hover, #eef7fb);
+}
+
+.destructive {
+  color: var(--sr-color-text-inverse, #ffffff);
+  background-color: var(--sr-color-action-destructive, #c92a2a);
+  border: var(--sr-border-width, 1px) solid var(--sr-color-action-destructive, #c92a2a);
+  border-radius: var(--sr-radius-control, 8px);
+}
+
+.destructive:hover:not(:disabled) {
+  background-color: var(--sr-color-action-destructive-hover, #ad2020);
+  border-color: var(--sr-color-action-destructive-hover, #ad2020);
 }
 
 .button:focus {
@@ -60,13 +102,28 @@
 
 /* Show a subtle focus indicator for keyboard users only */
 .button:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px rgba(38,84,124,0.18);
+    outline: var(--sr-focus-width, 3px) solid var(--sr-color-focus, #217fc2);
+    outline-offset: var(--sr-focus-offset, 2px);
+    box-shadow: none;
 }
 
 .button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: buttonSpin 700ms linear infinite;
+}
+
+@keyframes buttonSpin {
+  to { transform: rotate(360deg); }
 }
 
 
@@ -87,5 +144,15 @@
     min-height: 48px;
     padding: 12px 24px;
     font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition-duration: 1ms;
+  }
+
+  .spinner {
+    animation-duration: 1.4s;
   }
 }

@@ -1,11 +1,8 @@
-import { createPortal } from "react-dom";
-import { useEffect, useRef } from "react";
+import { useId, useRef } from "react";
 import {
-  focusDialog,
-  handleDialogKeyDown,
   requestDialogDismiss,
-  restoreDialogFocus,
 } from "../../utils/dialogFocus.js";
+import DialogShell from "../DialogShell/DialogShell.jsx";
 import s from "./ConfirmModal.module.css";
 
 /**
@@ -32,52 +29,34 @@ export default function ConfirmModal({
   onConfirm,
   onCancel,
 }) {
-  const dialogRef = useRef(null);
   const cancelRef = useRef(null);
-  const onCancelRef = useRef(onCancel);
-  const disabledRef = useRef(confirmDisabled);
-  const restoreFocusRef = useRef(restoreFocusOnClose);
-  onCancelRef.current = onCancel;
-  disabledRef.current = confirmDisabled;
-  restoreFocusRef.current = restoreFocusOnClose;
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const previousFocus = document.activeElement;
-    focusDialog(dialogRef.current, cancelRef.current);
-    const onKeyDown = (event) => handleDialogKeyDown({
-      event,
-      dialog: dialogRef.current,
-      disabled: disabledRef.current,
-      onDismiss: () => onCancelRef.current?.(),
-    });
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      if (restoreFocusRef.current) restoreDialogFocus(previousFocus);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (open && confirmDisabled) focusDialog(dialogRef.current);
-  }, [confirmDisabled, open]);
-
-  if (!open) return null;
+  const titleId = `confirm-modal-title-${useId().replaceAll(":", "")}`;
 
   const requestCancel = () => requestDialogDismiss({
     disabled: confirmDisabled,
     onDismiss: onCancel,
   });
 
-  return createPortal(
-    <div className={s.backdrop} onClick={requestCancel}>
-      <div ref={dialogRef} className={s.dialog} role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+  return (
+    <DialogShell
+      open={open}
+      labelledBy={titleId}
+      onRequestClose={onCancel}
+      dismissDisabled={confirmDisabled}
+      initialFocusRef={cancelRef}
+      portalTarget={portalTarget}
+      restoreFocusOnClose={restoreFocusOnClose}
+      showCloseButton={false}
+      unstyled
+      backdropClassName={s.backdrop}
+      panelClassName={s.dialog}
+    >
         <div className={s.iconWrap}>
           <span className={`${s.icon} ${danger ? s.iconDanger : s.iconInfo}`}>
             {danger ? "!" : "?"}
           </span>
         </div>
-        <div className={s.title} id="confirm-modal-title">{title}</div>
+        <div className={s.title} id={titleId}>{title}</div>
         {message && <div className={s.message}>{message}</div>}
         <div className={s.actions}>
           <button ref={cancelRef} type="button" className={s.cancelBtn} onClick={requestCancel} disabled={confirmDisabled}>
@@ -92,8 +71,6 @@ export default function ConfirmModal({
             {confirmLabel}
           </button>
         </div>
-      </div>
-    </div>,
-    portalTarget ?? document.body
+    </DialogShell>
   );
 }

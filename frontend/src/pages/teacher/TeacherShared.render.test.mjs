@@ -105,3 +105,32 @@ test("roster actions offer private check-ins only for active student accounts an
   assert.doesNotMatch(inactive, /Send check-in/);
   assert.match(inactive, /Remove/);
 });
+
+test("attachment capabilities preserve supported lesson workflows without advertising reusable module or assignment uploads", async () => {
+  const { LessonAttachmentUploadControl } = await vite.ssrLoadModule("/src/pages/teacher/TeacherClassDetailPage.jsx");
+  const { getLessonAttachmentCapabilities } = await vite.ssrLoadModule("/src/pages/teacher/lessonAttachmentCapabilities.js");
+  const reusableLesson = { id: 1, isLibraryLesson: true, contentType: "lesson" };
+  const reusableModule = { id: 2, isLibraryLesson: true, contentType: "module" };
+  const reusableAssignment = { id: 3, isLibraryLesson: true, contentType: "assignment" };
+  const classroomAssignment = { id: 4, isLibraryLesson: false, contentType: "assignment" };
+
+  assert.deepEqual(getLessonAttachmentCapabilities(reusableLesson), {
+    upload: true, retrieve: true, rename: false, replace: false, reorder: false, remove: true,
+  });
+  for (const content of [reusableModule, reusableAssignment]) {
+    assert.deepEqual(getLessonAttachmentCapabilities(content), {
+      upload: false, retrieve: true, rename: false, replace: false, reorder: false, remove: false,
+    });
+  }
+  assert.deepEqual(getLessonAttachmentCapabilities(classroomAssignment), {
+    upload: true, retrieve: true, rename: true, replace: true, reorder: true, remove: true,
+  });
+
+  const renderUpload = (lesson) => renderToStaticMarkup(React.createElement(LessonAttachmentUploadControl, {
+    lesson, attachingLessonId: null, onFilesSelected() {},
+  }));
+  assert.match(renderUpload(reusableLesson), /Add files/);
+  assert.match(renderUpload(classroomAssignment), /Add files/);
+  assert.equal(renderUpload(reusableModule), "");
+  assert.equal(renderUpload(reusableAssignment), "");
+});

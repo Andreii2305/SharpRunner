@@ -33,6 +33,7 @@ import {
   isExactClassroomPayload,
   removeStudentFromRoster,
 } from "./teacherClassroomState.js";
+import { getLessonAttachmentCapabilities } from "./lessonAttachmentCapabilities.js";
 
 const CLASSROOM_SECTION_KEYS = ["students", "analytics", "lessons"];
 
@@ -121,6 +122,19 @@ const formatFileSize = (value) => {
 };
 const getFileExtension = (name = "") => name.includes(".") ? name.split(".").pop().toUpperCase() : "FILE";
 const emptyContentForm = (contentType = "lesson", uploadPolicy = DEFAULT_UPLOAD_POLICY) => ({ contentType, moduleId: "", externalUrl: "", title: "", description: "", dueAt: "", publishAt: "", isPublished: true, maxScore: 100, rubric: [], feedbackReleaseAt: "", allowLateSubmissions: true, maxAttempts: 0, allowedFileTypes: "", maxFileSizeMb: uploadPolicy.maxFileSizeMb, assignedStudentIds: [] });
+
+export function LessonAttachmentUploadControl({ lesson, attachingLessonId, onFilesSelected }) {
+  if (!getLessonAttachmentCapabilities(lesson).upload) return null;
+  return <label className={detailStyles.addFilesButton} onClick={(event) => event.stopPropagation()}>
+    <FiUpload /> {attachingLessonId === lesson.id ? "Uploading…" : "Add files"}
+    <input
+      type="file"
+      multiple
+      disabled={attachingLessonId != null}
+      onChange={(event) => { onFilesSelected(lesson.id, event.target.files); event.target.value = ""; }}
+    />
+  </label>;
+}
 
 function FloatingActionMenu({ label, children }) {
   const [open, setOpen] = useState(false);
@@ -448,12 +462,14 @@ function TeacherClassDetailPage() {
   const addLessonAttachments = async (lessonId, selectedFiles) => {
     const classroomScope = classroomIdentityTrackerRef.current.capture();
     const requestClassroomId = classroomScope.identity;
+    const targetLesson = lessons.find((item) => item.id === lessonId);
+    if (!getLessonAttachmentCapabilities(targetLesson).upload) return;
     const { files, error } = validateUploadFiles(selectedFiles, uploadPolicy);
     if (error) { toast.error(error); return; }
     if (!files.length) return;
     setAttachingLessonId(lessonId);
     try {
-      const libraryLesson = lessons.find((item) => item.id === lessonId)?.isLibraryLesson;
+      const libraryLesson = targetLesson?.isLibraryLesson;
       const payload = new FormData();
       files.forEach((file) => payload.append("files", file));
       const response = await axios.post(
@@ -564,6 +580,7 @@ function TeacherClassDetailPage() {
   };
 
   const deleteAttachment = async (lesson, attachment) => {
+    if (!getLessonAttachmentCapabilities(lesson).remove) return;
     if (!window.confirm(`Remove ${attachment.originalName}?`)) return;
     const classroomScope = classroomIdentityTrackerRef.current.capture();
     const requestClassroomId = classroomScope.identity;
@@ -954,8 +971,11 @@ function TeacherClassDetailPage() {
                         <p>{lesson.description || "No description added yet."}</p>
                         <div className={detailStyles.lessonDates}>{lesson.publishAt && <small><FiCalendar /> Publishes {new Date(lesson.publishAt).toLocaleString()}</small>}{lesson.contentType === "assignment" && lesson.dueAt && <small><FiCalendar /> Due {new Date(lesson.dueAt).toLocaleString()}</small>}</div>
                         <div className={detailStyles.lessonStats}><span>{lesson.stats?.viewed ?? 0} viewed</span>{lesson.contentType === "lesson" && <span>{lesson.stats?.completed ?? 0} completed</span>}{lesson.contentType === "assignment" && <><span>{lesson.stats?.submitted ?? 0}/{students.length} submitted</span><span>{lesson.stats?.graded ?? 0} graded</span><span>{lesson.stats?.late ?? 0} late</span><span>{Math.max(0, students.length - (lesson.stats?.submitted ?? 0))} missing</span></>}</div>
-                        {lesson.attachments?.length > 0 && <div className={detailStyles.attachmentList}>{lesson.attachments.map((attachment) => <div className={detailStyles.attachmentManageRow} draggable key={attachment.id} onDragStart={(event) => { event.stopPropagation(); event.dataTransfer.setData("text/attachment-id", String(attachment.id)); }} onDragOver={(event) => { event.preventDefault(); event.stopPropagation(); }} onDrop={(event) => { event.preventDefault(); event.stopPropagation(); reorderAttachments(lesson, Number(event.dataTransfer.getData("text/attachment-id")), attachment.id); }}><button type="button" title={attachment.originalName} onClick={(event) => { event.stopPropagation(); openAttachment(attachment); }}><span className={detailStyles.fileType}>{getFileExtension(attachment.originalName)}</span><span><b>{attachment.originalName}</b><small>{formatFileSize(attachment.sizeBytes)}</small></span><FiDownload /></button><details className={detailStyles.fileMenu} onClick={(event) => event.stopPropagation()}><summary aria-label={`Actions for ${attachment.originalName}`}><FiMoreVertical /></summary><div><button type="button" onClick={() => openAttachment(attachment)}><FiEye /> Preview</button><button type="button" onClick={() => renameAttachment(lesson, attachment)}><FiEdit2 /> Rename</button><label><FiUpload /> Replace<input type="file" onChange={(event) => { replaceAttachment(lesson, attachment, event.target.files?.[0]); event.target.value = ""; }} /></label><span><FiMove /> Drag row to reorder</span><button type="button" className={detailStyles.menuDanger} onClick={() => deleteAttachment(lesson, attachment)}><FiTrash2 /> Delete</button></div></details></div>)}</div>}
-                        <label className={detailStyles.addFilesButton} onClick={(event) => event.stopPropagation()}><FiUpload /> {attachingLessonId === lesson.id ? "Uploading…" : "Add files"}<input type="file" multiple disabled={attachingLessonId != null} onChange={(event) => { addLessonAttachments(lesson.id, event.target.files); event.target.value = ""; }} /></label>
+                        {lesson.attachments?.length > 0 && <div className={detailStyles.attachmentList}>{lesson.attachments.map((attachment) => {
+                          const attachmentCapabilities = getLessonAttachmentCapabilities(lesson);
+                          return <div className={detailStyles.attachmentManageRow} draggable={attachmentCapabilities.reorder} key={attachment.id} onDragStart={(event) => { if (!attachmentCapabilities.reorder) return; event.stopPropagation(); event.dataTransfer.setData("text/attachment-id", String(attachment.id)); }} onDragOver={(event) => { if (!attachmentCapabilities.reorder) return; event.preventDefault(); event.stopPropagation(); }} onDrop={(event) => { if (!attachmentCapabilities.reorder) return; event.preventDefault(); event.stopPropagation(); reorderAttachments(lesson, Number(event.dataTransfer.getData("text/attachment-id")), attachment.id); }}><button type="button" title={attachment.originalName} onClick={(event) => { event.stopPropagation(); openAttachment(attachment); }}><span className={detailStyles.fileType}>{getFileExtension(attachment.originalName)}</span><span><b>{attachment.originalName}</b><small>{formatFileSize(attachment.sizeBytes)}</small></span><FiDownload /></button>{(attachmentCapabilities.rename || attachmentCapabilities.replace || attachmentCapabilities.reorder || attachmentCapabilities.remove) && <details className={detailStyles.fileMenu} onClick={(event) => event.stopPropagation()}><summary aria-label={`Actions for ${attachment.originalName}`}><FiMoreVertical /></summary><div><button type="button" onClick={() => openAttachment(attachment)}><FiEye /> Preview</button>{attachmentCapabilities.rename && <button type="button" onClick={() => renameAttachment(lesson, attachment)}><FiEdit2 /> Rename</button>}{attachmentCapabilities.replace && <label><FiUpload /> Replace<input type="file" onChange={(event) => { replaceAttachment(lesson, attachment, event.target.files?.[0]); event.target.value = ""; }} /></label>}{attachmentCapabilities.reorder && <span><FiMove /> Drag row to reorder</span>}{attachmentCapabilities.remove && <button type="button" className={detailStyles.menuDanger} onClick={() => deleteAttachment(lesson, attachment)}><FiTrash2 /> Delete</button>}</div></details>}</div>;
+                        })}</div>}
+                        <LessonAttachmentUploadControl lesson={lesson} attachingLessonId={attachingLessonId} onFilesSelected={addLessonAttachments} />
                       </div>
                     </article>
                     <div className={detailStyles.lessonActions}>

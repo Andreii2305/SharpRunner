@@ -544,9 +544,11 @@ function TeacherStudentsPage() {
         <Sidebar />
         <div className={styles.main}>
           <div className={styles.pageHeader}>
-            <div className={styles.pageTitle}>Students</div>
+            <h1 className={styles.pageTitle}>Students</h1>
             <div className={styles.pageActions}>
+              <label className={pgStyles.srOnly} htmlFor="teacher-student-section-filter">Filter students by section</label>
               <select
+                id="teacher-student-section-filter"
                 className={pgStyles.filterSelect}
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}

@@ -5,6 +5,7 @@ import { FiPlus, FiUsers, FiCopy, FiCheck, FiX, FiList, FiLayers, FiBarChart2, F
 import Sidebar from "../../Components/SideBar/Sidebar.jsx";
 import { buildApiUrl, getAuthHeaders } from "../../utils/auth.js";
 import { useToast } from "../../Components/Toast/ToastProvider.jsx";
+import DialogShell from "../../Components/DialogShell/DialogShell.jsx";
 import {
   ClassCreationDialogFlow,
   clampPercent,
@@ -214,7 +215,7 @@ function TeacherClassesPage() {
       <Sidebar />
       <div className={styles.main}>
         <div className={styles.pageHeader}>
-          <div className={styles.pageTitle}>Classes</div>
+          <h1 className={styles.pageTitle}>Classes</h1>
           <div className={styles.pageActions}>
             <button
               type="button"
@@ -413,8 +414,15 @@ function TeacherClassesPage() {
       />
 
       {rosterModal && (
-        <div className={pgStyles.rosterOverlay} onClick={() => setRosterModal(null)}>
-          <div className={pgStyles.rosterPanel} onClick={(e) => e.stopPropagation()}>
+        <DialogShell
+          open
+          ariaLabel={`Class roster for ${rosterModal.className}`}
+          onRequestClose={() => setRosterModal(null)}
+          showCloseButton={false}
+          unstyled
+          backdropClassName={pgStyles.rosterOverlay}
+          panelClassName={pgStyles.rosterPanel}
+        >
 
             {/* Header */}
             <div className={pgStyles.rosterHeader}>
@@ -435,8 +443,8 @@ function TeacherClassesPage() {
                   </div>
                 </div>
               </div>
-              <button type="button" className={pgStyles.rosterClose} onClick={() => setRosterModal(null)}>
-                <FiX size={15} />
+              <button type="button" className={pgStyles.rosterClose} onClick={() => setRosterModal(null)} aria-label="Close class roster">
+                <FiX size={15} aria-hidden="true" />
               </button>
             </div>
 
@@ -605,8 +613,7 @@ function TeacherClassesPage() {
                 </div>
               )}
             </div>
-          </div>
-        </div>
+        </DialogShell>
       )}
     </div>
   );

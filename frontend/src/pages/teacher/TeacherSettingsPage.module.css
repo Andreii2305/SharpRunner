@@ -2,7 +2,7 @@
 .card { padding: 22px; border: 1px solid #dce6f1; border-radius: 14px; background: #fff; box-shadow: 0 2px 8px rgba(30,58,95,.05); }
 .cardHeading { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 20px; color: #2563eb; }
 .cardHeading svg { font-size: 28px; }
-.cardHeading h1 { margin: 0 0 4px; color: #1e3a5f; font-size: 17px; }
+.cardHeading h2 { margin: 0 0 4px; color: #1e3a5f; font-size: 17px; }
 .cardHeading p { margin: 0; color: #64748b; font-size: var(--teacher-text-sm); line-height: 1.5; }
 .card form { display: grid; gap: 14px; }
 .card label { display: flex; flex-direction: column; gap: 5px; color: #475569; font-size: var(--teacher-text-md); font-weight: 700; }

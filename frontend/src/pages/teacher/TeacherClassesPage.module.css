@@ -169,18 +169,16 @@
   background: #fff;
   border: 1px solid #e2e8f0;
   border-left: 4px solid var(--accent, #2563eb);
-  border-radius: 12px;
+  border-radius: 9px;
   padding: 16px 18px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-  transition: box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.15s;
 }
 
 .classCard:hover {
-  box-shadow: 0 6px 22px rgba(30,58,95,0.1);
-  transform: translateY(-1px);
+  border-color: #aebfcb;
 }
 
 .classCardTop {
@@ -241,7 +239,7 @@
   color: #2563eb;
   border: 1px solid #bcd4f5;
   padding: 4px 9px;
-  border-radius: 99px;
+  border-radius: 7px;
   letter-spacing: 0.05em;
   cursor: pointer;
   transition: background 0.12s;

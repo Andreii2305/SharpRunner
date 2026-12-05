@@ -62,10 +62,10 @@ function TeacherSettingsPage() {
   return <div className={styles.root}>
     <Sidebar />
     <main className={styles.main}>
-      <header className={styles.pageHeader}><div className={styles.pageTitle}>Account Settings</div></header>
+      <header className={styles.pageHeader}><h1 className={styles.pageTitle}>Account Settings</h1></header>
       <div className={`${styles.body} ${pageStyles.settingsGrid}`}>
         <section className={pageStyles.card}>
-          <div className={pageStyles.cardHeading}><ManageAccountsOutlinedIcon /><div><h1>Teacher profile</h1><p>Update the name and username shown across your classrooms.</p></div></div>
+          <div className={pageStyles.cardHeading}><ManageAccountsOutlinedIcon /><div><h2>Teacher profile</h2><p>Update the name and username shown across your classrooms.</p></div></div>
           <form onSubmit={saveProfile}>
             <div className={pageStyles.twoColumns}><label>First name<input required maxLength={80} value={profile.firstName} onChange={(event) => setProfile((current) => ({ ...current, firstName: event.target.value }))} /></label><label>Last name<input required maxLength={80} value={profile.lastName} onChange={(event) => setProfile((current) => ({ ...current, lastName: event.target.value }))} /></label></div>
             <label>Username<input required maxLength={80} value={profile.username} onChange={(event) => setProfile((current) => ({ ...current, username: event.target.value }))} /></label>
@@ -74,7 +74,7 @@ function TeacherSettingsPage() {
           </form>
         </section>
         <section className={pageStyles.card}>
-          <div className={pageStyles.cardHeading}><LockResetOutlinedIcon /><div><h1>Change password</h1><p>Use at least eight characters and choose a new password.</p></div></div>
+          <div className={pageStyles.cardHeading}><LockResetOutlinedIcon /><div><h2>Change password</h2><p>Use at least eight characters and choose a new password.</p></div></div>
           <form onSubmit={changePassword}>
             <label>Current password<input type="password" autoComplete="current-password" required value={passwords.currentPassword} onChange={(event) => setPasswords((current) => ({ ...current, currentPassword: event.target.value }))} /></label>
             <label>New password<input type="password" autoComplete="new-password" required minLength={8} value={passwords.newPassword} onChange={(event) => setPasswords((current) => ({ ...current, newPassword: event.target.value }))} /></label>

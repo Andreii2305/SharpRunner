@@ -364,7 +364,7 @@ function TeacherDashboardPage() {
       <div className={styles.main}>
         {/* Header */}
         <div className={styles.pageHeader}>
-          <div className={styles.pageTitle}>Overview</div>
+          <h1 className={styles.pageTitle}>Overview</h1>
           <div className={styles.pageActions}>
             <button
               type="button"
@@ -428,7 +428,7 @@ function TeacherDashboardPage() {
           <div className={pgStyles.midRow}>
             <div className={styles.card}>
               <div className={styles.sectionHead}>
-                <div className={styles.sectionTitle}>My classrooms</div>
+                <h2 className={styles.sectionTitle}>My classrooms</h2>
               </div>
               {isLoading ? (
                 <div className={styles.loadingText}>Loading...</div>
@@ -508,7 +508,7 @@ function TeacherDashboardPage() {
           {!isLoading && !dashboardError && <div className={`${styles.card} ${pgStyles.preferenceCard}`}>
             <div className={styles.sectionHead}>
               <div>
-                <div className={styles.sectionTitle}>Class motivation preferences</div>
+                <h2 className={styles.sectionTitle}>Class motivation preferences</h2>
                 <div className={styles.statSub}>Aggregate counts only; individual preferences are not exposed.</div>
               </div>
             </div>
@@ -532,7 +532,7 @@ function TeacherDashboardPage() {
             {/* Quick announcement composer */}
             <div className={styles.card}>
               <div className={styles.sectionHead}>
-                <div className={styles.sectionTitle}>Quick announcement</div>
+                <h2 className={styles.sectionTitle}>Quick announcement</h2>
               </div>
               <p className={pgStyles.annHint}>
                 <FiMessageSquare size={13} />

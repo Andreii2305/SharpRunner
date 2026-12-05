@@ -172,11 +172,13 @@
 .notes summary { color: #1e3a5f; font-weight: 700; cursor: pointer; }
 .notes p, .notes ul { margin: 8px 0 0; }
 .drawerBackdrop { position: fixed; inset: 0; background: rgba(17,23,31,.38); z-index: 100; display: flex; justify-content: flex-end; }
-.drawer { width: min(520px, 100%); height: 100%; overflow-y: auto; background: #fff; padding: 20px; box-shadow: -10px 0 30px rgba(17,23,31,.15); }
-.drawerHeader { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 15px; }
-.drawerHeader h2 { color: #1e3a5f; margin: 0; font-size: 20px; }
+.drawer { width: min(520px, 100%); height: 100%; min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: #fff; padding: 0; box-shadow: -10px 0 30px rgba(17,23,31,.15); }
+.drawerHeader { position: sticky; top: 0; z-index: 2; flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e2e8f0; background: #fff; padding: 20px 20px 14px; }
+.drawerHeader > div { min-width: 0; }
+.drawerHeader h2 { color: #1e3a5f; margin: 0; font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
 .drawerHeader span { color: #526174; font-size: var(--teacher-text-sm); }
-.drawerHeader button { border: 1px solid #e2e8f0; background: #fff; color: #64748b; border-radius: 7px; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; }
+.drawerHeader button { flex: 0 0 auto; border: 1px solid #e2e8f0; background: #fff; color: #64748b; border-radius: 7px; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+.drawerBody { min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 15px 20px 20px; }
 .drawer h3 { color: #1e3a5f; font-size: var(--teacher-text-lg); margin: 22px 0 9px; }
 .drawerAlert { display: flex; flex-direction: column; gap: 5px; background: #fff7f3; color: #993c1d; border-radius: 8px; padding: 12px; font-size: var(--teacher-text-sm); line-height: 1.5; }
 .drawerStats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
@@ -253,6 +255,11 @@
 @media (max-width: 1100px) { .summaryList { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; } .summaryList > div:nth-child(3) { border-left: 0; padding-left: 0; } .funnelGrid { grid-template-columns: 1fr; } }
 @media (max-width: 1100px) { .reportMetrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .failureColumns, .comparison, .supportingGrid { grid-template-columns: 1fr; } .filters label { flex: 1 1 150px; } .studentHeader, .reportHeader { align-items: stretch; flex-direction: column; } .reportHeader > span { white-space: normal; } .search input { width: 100%; } .funnelStages { grid-template-columns: 1fr; } .funnelArrow { transform: rotate(90deg); min-height: 16px; } .comparison p { grid-column: auto; } .exportActions { width: 100%; margin-left: 0; } .lessonDetailMetrics, .levelEvidence { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; } .lessonDetailMetrics span:nth-child(3) { border-left: 0; padding-left: 0; } .attentionItem { grid-template-columns: auto minmax(0, 1fr); } .attentionItem button { grid-column: 2; justify-self: start; } }
+
+@media (max-width: 700px) {
+  .analyticsHeader { align-items: stretch; flex-direction: column; padding: 12px 16px; }
+  .analyticsHeader > .interactiveOnly { width: 100%; flex-wrap: wrap; }
+}
 @media (max-width: 760px) { .trendsHeader { flex-direction: column; } .trendMetricPicker { justify-content: flex-start; } }
 @media (max-width: 520px) { .summaryList, .reportMetrics { grid-template-columns: 1fr; } .summaryList > div, .summaryList > div:nth-child(3) { border-left: 0; border-top: 1px solid #e2e8f0; padding: 12px 0 0; } .summaryList > div:first-child { border-top: 0; padding-top: 0; } .inlineStats, .drawerStats, .drawerLessonStats, .failureBreakdown, .reportFailureList, .lessonDetailMetrics, .levelEvidence, .interruptionSummary, .interruptionEvidence dl, .interruptionList dl { grid-template-columns: 1fr; } .lessonDetailMetrics span, .lessonDetailMetrics span:nth-child(3) { border-left: 0; border-top: 1px solid #e2e8f0; padding: 10px 0 0; } .lessonDetailMetrics span:first-child { border-top: 0; padding-top: 0; } .requestError, .interruptionState, .levelItemMain { align-items: stretch; flex-direction: column; } .levelItemActions { align-items: flex-start; } .failureItem summary { align-items: flex-start; flex-direction: column; } .trendRow { grid-template-columns: minmax(72px, auto) minmax(72px, 1fr) minmax(48px, auto); gap: 7px; } .trendPeriod { white-space: normal; } .viewToggle { width: 100%; } .viewToggle button { flex: 1; justify-content: center; } .interruptionPager { grid-template-columns: 1fr 1fr; } .interruptionPager span { grid-column: 1 / -1; grid-row: 1; } }
 

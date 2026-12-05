@@ -123,7 +123,7 @@ function TeacherAnnouncementsPage() {
       <Sidebar />
       <div className={styles.main}>
         <div className={styles.pageHeader}>
-          <div className={styles.pageTitle}>Announcements</div>
+          <h1 className={styles.pageTitle}>Announcements</h1>
           <div className={styles.sectionSub}>
             {teacherAnnouncements.length} announcement
             {teacherAnnouncements.length !== 1 ? "s" : ""}

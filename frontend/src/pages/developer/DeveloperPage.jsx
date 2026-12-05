@@ -164,7 +164,7 @@ function DeveloperPage() {
   };
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-sr-theme="developer">
       <section className={styles.card}>
         <header className={styles.header}>
           <div>
@@ -288,8 +288,8 @@ function DeveloperPage() {
           </>
         )}
 
-        {successMessage ? <p className={styles.success}>{successMessage}</p> : null}
-        {errorMessage ? <p className={styles.error}>{errorMessage}</p> : null}
+        {successMessage ? <p className={styles.success} role="status" aria-live="polite">{successMessage}</p> : null}
+        {errorMessage ? <p className={styles.error} role="alert">{errorMessage}</p> : null}
       </section>
     </main>
   );

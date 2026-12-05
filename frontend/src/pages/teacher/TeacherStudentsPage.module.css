@@ -37,8 +37,7 @@
   gap: 11px;
   background: #fff;
   border: 1px solid #dbe5ef;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(15, 45, 75, .04);
+  border-radius: 9px;
 }
 
 .summaryIcon {
@@ -141,13 +140,13 @@
   white-space: nowrap;
 }
 
-.performanceChip { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; font-size: var(--teacher-text-xs); font-weight: 700; white-space: nowrap; }
+.performanceChip { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 6px; font-size: var(--teacher-text-xs); font-weight: 700; white-space: nowrap; }
 .performance_attention { color: #a33b2b; background: #fdece8; }
 .performance_behind { color: #95530d; background: #fff1dc; }
 .performance_track { color: #17634c; background: #e5f5ef; }
 .performance_completed { color: #315b96; background: #e9f1fc; }
 .playingStatus { display: inline-flex; align-items: center; gap: 5px; color: #17634c; font-size: var(--teacher-text-sm); font-weight: 700; white-space: nowrap; }
-.playingStatus > span { width: 7px; height: 7px; border-radius: 50%; background: #23a779; box-shadow: 0 0 0 3px #dff5ec; }
+.playingStatus > span { width: 7px; height: 7px; border-radius: 50%; background: #23a779; }
 
 .statusOnline   { font-size: var(--teacher-text-sm); color: #0F6E56; font-weight: 600; }
 .statusInactive { font-size: var(--teacher-text-sm); color: #E24B4A; font-weight: 600; }
@@ -398,7 +397,12 @@
   .gradeTableRow > *:last-child {
     display: none;
   }
-  .summaryGrid { grid-template-columns: 1fr; }
+  .summaryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .summaryGrid > :last-child { grid-column: 1 / -1; }
+  .summaryCard { padding: 11px; gap: 8px; }
+  .summaryIcon { width: 30px; height: 30px; }
+  .summaryCard strong { font-size: 19px; }
+  .summaryCard small { white-space: normal; }
   .insightsGrid { grid-template-columns: 1fr; }
   .toolbar { align-items: stretch; }
   .toolbar label:not(.searchBox) { flex: 1; }

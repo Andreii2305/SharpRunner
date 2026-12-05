@@ -401,7 +401,7 @@ function TeacherLevelEditorPage() {
       <div className={styles.main}>
         <div className={styles.pageHeader}>
           <button type="button" className={s.backBtn} onClick={() => navigate("/teacher/classes")}>← Back to Classes</button>
-          <div className={styles.pageTitle}>Classroom Level Manager — Classroom #{classroomId}</div>
+          <h1 className={styles.pageTitle}>Classroom Level Manager — Classroom #{classroomId}</h1>
         </div>
 
         {loading ? (

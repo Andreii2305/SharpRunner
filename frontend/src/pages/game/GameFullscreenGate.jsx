@@ -29,7 +29,7 @@ export const GameFullscreenGate = forwardRef(function GameFullscreenGate({
         aria-describedby="game-fullscreen-gate-description"
         tabIndex={-1}
       >
-        <h2 id="game-fullscreen-gate-title">Please enter fullscreen to continue playing.</h2>
+        <h2 id="game-fullscreen-gate-title">Enter fullscreen to continue.</h2>
         <p id="game-fullscreen-gate-description">
           Gameplay stays paused until this level is fullscreen and the game tab is visible.
         </p>
@@ -89,7 +89,7 @@ export const GameFullscreenGate = forwardRef(function GameFullscreenGate({
           >
             {sessionLoading
               ? "Preparing session…"
-              : requesting ? "Entering fullscreen…" : retrying ? "Try fullscreen again" : "Continue"}
+              : requesting ? "Entering fullscreen…" : retrying ? "Try fullscreen again" : "Enter fullscreen"}
           </button>
           <button type="button" className={styles.fullscreenGateLeave} onClick={onLeave}>
             Leave level

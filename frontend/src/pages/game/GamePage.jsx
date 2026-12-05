@@ -1678,26 +1678,30 @@ function GamePage({ levelConfig, classroomId, levelCompleted: initiallyCompleted
             </small>
           ) : null}
         </div>
-        <div className={isOvertime ? styles.timerOvertime : styles.timer}>
-          <span className={styles.timerLabel}>Time spent</span>
-          <span className={styles.timerValue}>{timerLabel}</span>
+        <div className={styles.sessionStatus} aria-label="Level session status">
+          <div className={isOvertime ? styles.timerOvertime : styles.timer}>
+            <span className={styles.timerLabel}>Time spent</span>
+            <span className={styles.timerValue}>{timerLabel}</span>
+          </div>
+          <div className={styles.tabChangeCounter} aria-live="polite">
+            <span>Tab changes</span>
+            <strong>{fullscreenState.interruptionCount}</strong>
+            <small>Includes fullscreen exits and leaving the game tab.</small>
+          </div>
         </div>
-        <div className={styles.tabChangeCounter} aria-live="polite">
-          <span>Tab changes</span>
-          <strong>{fullscreenState.interruptionCount}</strong>
-          <small>Includes fullscreen exits and leaving the game tab.</small>
+        <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={styles.tutorialReplayButton}
+            onClick={replayTutorial}
+            disabled={showStoryIntro || Boolean(activeHint) || showHintPurchase || Boolean(gradeModal) || isPortraitGameBlocked}
+            aria-label="Replay game tutorial"
+            title="Replay game tutorial"
+          >
+            Tutorial
+          </button>
+          <Button label="Exit" variant="outline" size="sm" onClick={exitButton} />
         </div>
-        <button
-          type="button"
-          className={styles.tutorialReplayButton}
-          onClick={replayTutorial}
-          disabled={showStoryIntro || Boolean(activeHint) || showHintPurchase || Boolean(gradeModal) || isPortraitGameBlocked}
-          aria-label="Replay game tutorial"
-          title="Replay game tutorial"
-        >
-          Tutorial
-        </button>
-        <Button label="Exit" variant="outline" size="sm" onClick={exitButton} />
       </header>
 
       <nav className={styles.mobileTabs} aria-label="Gameplay panels" role="tablist">
@@ -1728,6 +1732,8 @@ function GamePage({ levelConfig, classroomId, levelCompleted: initiallyCompleted
             className={`${styles.phaserCanvasRoot} ${activeMobileTab === "game" ? styles.mobilePanelActive : styles.mobilePanelInactive}`}
             role={isMobile ? "tabpanel" : undefined}
             aria-labelledby={isMobile ? "gameplay-tab-game" : undefined}
+            aria-hidden={isMobile ? activeMobileTab !== "game" : undefined}
+            inert={isMobile && activeMobileTab !== "game" ? true : undefined}
           >
             <Game
               scene={levelConfig.scene}
@@ -1863,11 +1869,14 @@ function GamePage({ levelConfig, classroomId, levelCompleted: initiallyCompleted
             className={`${styles.editorPanel} ${activeMobileTab === "code" ? styles.mobilePanelActive : styles.mobilePanelInactive}`}
             role={isMobile ? "tabpanel" : undefined}
             aria-labelledby={isMobile ? "gameplay-tab-code" : undefined}
+            aria-hidden={isMobile ? activeMobileTab !== "code" : undefined}
+            inert={isMobile && activeMobileTab !== "code" ? true : undefined}
             aria-busy={isEvaluationRunning || undefined}
           >
             <div className={styles.editorHeader}>
               <div className={styles.editorTitleGroup}>
-                <b>C#</b>
+                <span className={styles.editorLabel}>Code editor</span>
+                <strong className={styles.editorLanguage}>C#</strong>
                 {draftRestored && <span className={styles.draftStatus}>Draft restored</span>}
               </div>
               <div className={styles.editorActions}>
@@ -1942,7 +1951,7 @@ function GamePage({ levelConfig, classroomId, levelCompleted: initiallyCompleted
                 )}
               </div>
             </div>
-            <div style={{ flexGrow: 1 }}>
+            <div className={styles.editorBody}>
               <Editor
                 height="100%"
                 theme="light"
@@ -1951,6 +1960,7 @@ function GamePage({ levelConfig, classroomId, levelCompleted: initiallyCompleted
                 onChange={updateCode}
                 onMount={handleEditorMount}
                 options={{
+                  ariaLabel: `C# solution editor for ${levelConfig.title || `level ${levelConfig.levelNumber}`}`,
                   minimap: { enabled: false },
                   fontSize: isMobile ? 13 : 14,
                   automaticLayout: true,
@@ -2029,7 +2039,15 @@ function GamePage({ levelConfig, classroomId, levelCompleted: initiallyCompleted
                 <span className={styles.hintDisabled} data-game-tutorial-target="hints">Hints are disabled for this classroom.</span>
               )}
             </div>
-            <div className={resultClassName} data-game-tutorial-target="feedback" role="status" aria-live="polite">{result.message}</div>
+            <div
+              className={resultClassName}
+              data-game-tutorial-target="feedback"
+              role="status"
+              aria-label="Run feedback"
+              aria-live="polite"
+            >
+              {result.message}
+            </div>
             {["draining", "uncertain", "error"].includes(completionSaveState.status) && (
               <section className={styles.completionSaveRecovery} aria-label="Completion save recovery">
                 <p>
@@ -2069,8 +2087,10 @@ function GamePage({ levelConfig, classroomId, levelCompleted: initiallyCompleted
           className={`${styles.lowerRow} ${activeMobileTab === "lesson" ? styles.mobilePanelActive : styles.mobilePanelInactive}`}
           role={isMobile ? "tabpanel" : undefined}
           aria-labelledby={isMobile ? "gameplay-tab-lesson" : undefined}
+          aria-hidden={isMobile ? activeMobileTab !== "lesson" : undefined}
+          inert={isMobile && activeMobileTab !== "lesson" ? true : undefined}
         >
-          <section className={styles.card} data-game-tutorial-target="task">
+          <section className={`${styles.card} ${styles.taskCard}`} data-game-tutorial-target="task">
             <h3>{goalTitle}</h3>
             <p>{goalDescription}</p>
             <h3>{instructionTitle}</h3>

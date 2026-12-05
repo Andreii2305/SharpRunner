@@ -95,7 +95,7 @@ function AdminInviteRegisterPage() {
   };
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-sr-theme="developer">
       <section className={styles.card}>
         <header>
           <h1>Create Admin Account</h1>

@@ -91,13 +91,12 @@
 
 .joinLink:hover {
   background: #12598f;
-  transform: translateY(-1px);
 }
 
 .menuButton {
   display: none;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 10px;
   border: 0;
   border-radius: 10px;

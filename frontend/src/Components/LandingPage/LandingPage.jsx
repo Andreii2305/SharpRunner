@@ -71,7 +71,6 @@ function LandingPage() {
         <section className={styles.finalCta} aria-labelledby="final-cta-title">
           <div className={styles.finalCtaInner}>
             <div>
-              <span className={styles.eyebrow}>Begin your next level</span>
               <h2 id="final-cta-title">
                 Ready to Make Programming More Interactive?
               </h2>

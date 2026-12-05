@@ -1,21 +1,22 @@
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap");
 
 /* ── Tokens ─────────────────────────────────────────────── */
-:root {
+.page {
   --bg:           #0d1117;
   --surface:      #161b22;
   --surface-2:    #1c2330;
   --border:       #2a3444;
   --border-soft:  #1e2a38;
-  --accent:       #3b82f6;
+  --accent:       #79b4ff;
+  --action-bg:    #1769aa;
   --accent-dim:   rgba(59, 130, 246, 0.10);
   --accent-glow:  rgba(59, 130, 246, 0.22);
   --green:        #10b981;
   --green-dim:    rgba(16, 185, 129, 0.09);
   --red:          #f87171;
   --text-primary: #e6edf3;
-  --text-muted:   #7d8fa0;
-  --text-dim:     #4b5f73;
+  --text-muted:   #90a4b5;
+  --text-dim:     #9aadc0;
   --mono:         "JetBrains Mono", monospace;
   --sans:         "Sora", sans-serif;
   --radius-sm:    6px;
@@ -40,6 +41,8 @@
 /* ── Card ────────────────────────────────────────────────── */
 .card {
   width: min(560px, 100%);
+  max-width: 100%;
+  box-sizing: border-box;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -114,6 +117,8 @@
   width: 100%;
   box-sizing: border-box;
 }
+
+.form input:not([type="checkbox"]) { min-height: 44px; }
 
 .form input::placeholder {
   color: var(--text-dim);
@@ -203,13 +208,14 @@
 
 /* ── Submit Button ───────────────────────────────────────── */
 .form button {
+  min-height: 44px;
   margin-top: 14px;
   font-family: var(--mono);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   border: none;
-  background: var(--accent);
+  background: var(--action-bg);
   color: #fff;
   border-radius: var(--radius-sm);
   padding: 12px;
@@ -219,7 +225,7 @@
 }
 
 .form button:hover:not(:disabled) {
-  background: #2563eb;
+  background: #12598f;
   box-shadow: 0 4px 22px rgba(59,130,246,0.42);
   transform: translateY(-1px);
 }

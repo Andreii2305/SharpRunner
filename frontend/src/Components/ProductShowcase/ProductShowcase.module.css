@@ -1,5 +1,5 @@
 .productSection {
-  padding: clamp(80px, 10vw, 128px) 24px;
+  padding: clamp(72px, 8vw, 104px) 24px;
   background: #f2fbfd;
 }
 

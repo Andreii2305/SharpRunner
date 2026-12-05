@@ -3,60 +3,75 @@ import styles from "./login.module.css";
 import { FaGoogle } from "react-icons/fa";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import FormField from "../FormField/FormField.jsx";
+import AuthShell from "./AuthShell.jsx";
 
-function LoginComp({ user, formData, handleChange, handleSubmit, onGoogleLogin }) {
+function LoginComp({ formData, handleChange, handleSubmit, onGoogleLogin, formError = "" }) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className={styles.loginContainer}>
-      <div className={styles.brandLogo}>
-        <Link to="/" className={styles.brandLogoLink}>
-          SharpRunner
-        </Link>
-      </div>
+    <AuthShell
+      title="Sign in to SharpRunner"
+      description="Continue your lessons, coding levels, and classroom work."
+    >
+        <button
+          type="button"
+          className={styles.googleButton}
+          onClick={onGoogleLogin}
+        >
+          <FaGoogle aria-hidden="true" />
+          <span>Continue with Google</span>
+        </button>
 
-      <div className={styles.loginContent}>
-        <h1 className={styles.welcomeText}>Welcome,</h1>
-        <h2 className={styles.subHeader}>{user}</h2>
-
-        <div className={styles.separator}>
-          <span>Sign In</span>
-        </div>
+        <div className={styles.authDivider}><span>or use your account</span></div>
 
         <form onSubmit={handleSubmit} className={styles.loginForm}>
-          <div className={styles.inputGroup}>
+          <FormField
+            id="login-identifier"
+            label="Username or email"
+            required
+            className={styles.authField}
+          >
             <input
               type="text"
               name="identifier"
-              placeholder="Username or Email"
               value={formData.identifier}
               onChange={handleChange}
+              autoComplete="username"
             />
-          </div>
+          </FormField>
 
-          <div className={`${styles.inputGroup} ${styles.passwordField}`}>
+          <FormField
+            id="login-password"
+            label="Password"
+            required
+            className={styles.authField}
+            trailingControl={(
+              <button
+                type="button"
+                className={styles.passwordToggle}
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                title={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <FiEyeOff aria-hidden="true" /> : <FiEye aria-hidden="true" />}
+              </button>
+            )}
+          >
             <input
               type={showPassword ? "text" : "password"}
               name="password"
-              placeholder="Password"
               value={formData.password}
               onChange={handleChange}
               autoComplete="current-password"
             />
-            <button
-              type="button"
-              className={styles.passwordToggle}
-              onClick={() => setShowPassword((visible) => !visible)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-              aria-pressed={showPassword}
-              title={showPassword ? "Hide password" : "Show password"}
-            >
-              {showPassword ? <FiEyeOff /> : <FiEye />}
-            </button>
-          </div>
+          </FormField>
+
+          {formError ? <p className={styles.formError} role="alert">{formError}</p> : null}
 
           <button type="submit" className={styles.loginBtn}>
-            Login
+            Sign in
           </button>
 
           <div className={styles.formFooter}>
@@ -64,27 +79,11 @@ function LoginComp({ user, formData, handleChange, handleSubmit, onGoogleLogin }
               Forgot Password?
             </Link>
             <span className={styles.signupText}>
-              Don't have account? <Link to="/signup">Sign Up</Link>
+              New to SharpRunner? <Link to="/signup">Create an account</Link>
             </span>
           </div>
         </form>
-
-        <div className={styles.socialSeparator}>
-          <span>or sign in with</span>
-        </div>
-
-        <div className={styles.socialIcons}>
-          <button
-            type="button"
-            className={`${styles.socialBtn} ${styles.google}`}
-            onClick={onGoogleLogin}
-            aria-label="Sign in with Google"
-          >
-            <FaGoogle />
-          </button>
-        </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 }
 

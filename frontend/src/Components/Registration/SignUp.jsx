@@ -15,6 +15,8 @@ const SignUp = () => {
   const toast = useToast();
   const submittingRef = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [formError, setFormError] = useState("");
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -33,6 +35,8 @@ const SignUp = () => {
   }, [navigate]);
 
   const handleChange = (e) => {
+    setFieldErrors((current) => ({ ...current, [e.target.name]: "" }));
+    setFormError("");
     setFormData({
       ...formData,
       [e.target.name]: e.target.type === "checkbox" ? e.target.checked : e.target.value,
@@ -43,24 +47,27 @@ const SignUp = () => {
     e.preventDefault();
     if (submittingRef.current) return;
 
-    if (
-      !formData.firstName.trim() ||
-      !formData.lastName.trim() ||
-      !formData.username.trim() ||
-      !formData.email.trim() ||
-      !formData.password
-    ) {
+    const nextErrors = {};
+    if (!formData.firstName.trim()) nextErrors.firstName = "Enter your first name.";
+    if (!formData.lastName.trim()) nextErrors.lastName = "Enter your last name.";
+    if (!formData.username.trim()) nextErrors.username = "Choose a username.";
+    if (!formData.email.trim()) nextErrors.email = "Enter your email address.";
+    if (!formData.password) nextErrors.password = "Create a password.";
+    else if (formData.password.length < 6) nextErrors.password = "Use at least 6 characters.";
+    if (!formData.confirmPassword) nextErrors.confirmPassword = "Confirm your password.";
+    else if (formData.password !== formData.confirmPassword) nextErrors.confirmPassword = "Passwords do not match.";
+    setFieldErrors(nextErrors);
+    setFormError("");
+
+    if (Object.keys(nextErrors).length > 0) {
       toast.error("Please complete all required fields.");
       return;
     }
 
-    if (formData.password !== formData.confirmPassword) {
-      toast.error("Passwords do not match.");
-      return;
-    }
-
     if (!formData.requiredAgreement) {
-      toast.error("Please agree to the Terms & Conditions and acknowledge the Privacy Policy.");
+      const agreementMessage = "Please agree to the Terms & Conditions and acknowledge the Privacy Policy.";
+      setFormError(agreementMessage);
+      toast.error(agreementMessage);
       return;
     }
 
@@ -90,7 +97,9 @@ const SignUp = () => {
         navigate(`/verify-email?email=${encodeURIComponent(email)}`);
         return;
       }
-      toast.error(err.response?.data?.message || "Registration failed.");
+      const message = err.response?.data?.message || "Registration failed.";
+      setFormError(message);
+      toast.error(message);
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);
@@ -103,12 +112,13 @@ const SignUp = () => {
 
   return (
     <SignUpComp
-      user="Student"
       formData={formData}
       handleChange={handleChange}
       handleSubmit={handleSubmit}
       onGoogleLogin={handleGoogleLogin}
       isSubmitting={isSubmitting}
+      fieldErrors={fieldErrors}
+      formError={formError}
     />
   );
 };

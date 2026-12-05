@@ -17,6 +17,7 @@ const Login = () => {
   const [searchParams] = useSearchParams();
   const toast = useToast();
   const googleErrorShown = useRef(false);
+  const [formError, setFormError] = useState("");
   const [formData, setFormData] = useState({
     identifier: "",
     password: "",
@@ -37,6 +38,7 @@ const Login = () => {
   }, [navigate, searchParams, toast]);
 
   const handleChange = (e) => {
+    setFormError("");
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -45,6 +47,7 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setFormError("");
 
     try {
       const res = await axios.post(
@@ -67,7 +70,9 @@ const Login = () => {
         );
         return;
       }
-      toast.error(err.response?.data?.message || "Login failed.");
+      const message = err.response?.data?.message || "Login failed.";
+      setFormError(message);
+      toast.error(message);
     }
   };
 
@@ -77,11 +82,11 @@ const Login = () => {
 
   return (
     <LoginComp
-      user="IT"
       formData={formData}
       handleChange={handleChange}
       handleSubmit={handleSubmit}
       onGoogleLogin={handleGoogleLogin}
+      formError={formError}
     />
   );
 };

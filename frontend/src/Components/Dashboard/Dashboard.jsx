@@ -25,6 +25,8 @@ import {
 } from "./DashboardProgressDisplay.jsx";
 import { revealDashboardNotifications } from "./dashboardInteractions.js";
 import { StudentCheckIns } from "./StudentCheckIns.jsx";
+import DialogShell from "../DialogShell/DialogShell.jsx";
+import heroGameplayPoster from "../../assets/landing/hero-gameplay.png";
 import {
   createStudentCheckInController,
   initialStudentCheckInState,
@@ -32,6 +34,26 @@ import {
 import styles from "./Dashboard.module.css";
 
 const ANNOUNCEMENT_HEADER_PREFIX = "HEADER:";
+const NEXT_STEP_ARTWORK_STATES = new Set(["new", "ready", "blocked"]);
+
+export function DashboardNextStepArtwork({ nextStep }) {
+  const [unavailable, setUnavailable] = useState(false);
+
+  if (!NEXT_STEP_ARTWORK_STATES.has(nextStep?.kind) || unavailable) return null;
+
+  return (
+    <div className={styles.nextStepArtwork} aria-hidden="true" data-artwork-kind="fallback">
+      <img
+        src={heroGameplayPoster}
+        alt=""
+        width="1026"
+        height="572"
+        decoding="async"
+        onError={() => setUnavailable(true)}
+      />
+    </div>
+  );
+}
 
 /* ─── Helpers ─────────────────────────────────────────────────── */
 function initials(name = "") {
@@ -730,10 +752,17 @@ function StudentDashboardPage() {
           aria-live="polite"
           aria-busy={nextStep.kind === "loading"}
         >
+          <div className={styles.nextStepContent}>
           <div className={styles.nextStepCopy}>
             <div className={styles.nextStepLabel}>{nextStep.eyebrow}</div>
             <h2 id="dashboard-next-step-title">{nextStep.title}</h2>
             <p>{nextStep.description}</p>
+            {progressionState.status === "ready" && (
+              <div className={styles.nextStepProgress}>
+                <strong>{progressDisplay.percentageText}</strong>
+                <span>{progressDisplay.countText}</span>
+              </div>
+            )}
           </div>
           <div className={styles.nextStepActions}>
             {nextStep.action && (
@@ -765,21 +794,23 @@ function StudentDashboardPage() {
               </button>
             )}
           </div>
+          </div>
+          <DashboardNextStepArtwork nextStep={nextStep} />
           </section>
 
-          <dl className={styles.summaryBar} aria-label="Learning summary">
+          <dl className={styles.summaryBar} aria-label="Game activity summary">
             <div className={styles.summaryItem}>
-              <dt>Class rank</dt>
+              <dt>Game rank</dt>
               <dd>{myRankDisplay ? `#${myRankDisplay}` : "—"}</dd>
               <span>{classSize ? `of ${classSize} students` : "Not ranked yet"}</span>
             </div>
             <div className={styles.summaryItem}>
-              <dt>Time played</dt>
+              <dt>Gameplay time</dt>
               <dd>{totalTimePlayed}</dd>
               <span>Across game activities</span>
             </div>
             <div className={styles.summaryItem}>
-              <dt>XP earned</dt>
+              <dt>Game XP</dt>
               <dd>{xpCurrent.toLocaleString()}</dd>
               <span>{xpNext > 0 ? `${xpNext.toLocaleString()} XP milestone` : "Current total"}</span>
             </div>
@@ -1148,24 +1179,15 @@ function StudentDashboardPage() {
             selectedAnnouncement.message,
           );
           return (
-            <div
-              className={styles.announcementModalBackdrop}
-              onClick={() => setSelectedAnnouncement(null)}
+            <DialogShell
+              open
+              title={parsedAnnouncement.header}
+              onRequestClose={() => setSelectedAnnouncement(null)}
+              closeLabel="Close announcement"
+              size="sm"
+              panelClassName={styles.announcementModalCard}
+              bodyClassName={styles.announcementModalBody}
             >
-              <div
-                className={styles.announcementModalCard}
-                onClick={(event) => event.stopPropagation()}
-              >
-                <div className={styles.announcementModalHeader}>
-                  <h3>{parsedAnnouncement.header}</h3>
-                  <button
-                    type="button"
-                    className={styles.announcementModalClose}
-                    onClick={() => setSelectedAnnouncement(null)}
-                  >
-                    Close
-                  </button>
-                </div>
                 <p className={styles.announcementModalMessage}>
                   {parsedAnnouncement.body}
                 </p>
@@ -1175,8 +1197,7 @@ function StudentDashboardPage() {
                     ? new Date(selectedAnnouncement.createdAt).toLocaleString()
                     : "Just now"}
                 </p>
-              </div>
-            </div>
+            </DialogShell>
           );
         })()}
     </div>

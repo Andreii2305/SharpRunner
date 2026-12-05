@@ -9,6 +9,7 @@ import {
   createStudentJoinRequestController,
   getSubmissionNotice,
 } from "./studentJoinRequestState";
+import Sidebar from "../../Components/SideBar/Sidebar.jsx";
 import styles from "./JoinClassPage.module.css";
 
 const normalizeClassCode = (value) => (
@@ -297,17 +298,20 @@ function JoinClassPage() {
   };
 
   return (
-    <JoinClassView
-      state={state}
-      classCode={classCode}
-      isSubmitting={isSubmitting}
-      onClassCodeChange={(event) => setClassCode(event.target.value)}
-      onSubmit={onSubmit}
-      onCheckStatus={() => controller.load({ reason: "check" })}
-      onRetry={() => controller.load({ reason: "initial" })}
-      onContinue={() => navigate(redirectTo, { replace: true })}
-      onLogout={onLogout}
-    />
+    <div className={styles.shell}>
+      <Sidebar />
+      <JoinClassView
+        state={state}
+        classCode={classCode}
+        isSubmitting={isSubmitting}
+        onClassCodeChange={(event) => setClassCode(event.target.value)}
+        onSubmit={onSubmit}
+        onCheckStatus={() => controller.load({ reason: "check" })}
+        onRetry={() => controller.load({ reason: "initial" })}
+        onContinue={() => navigate(redirectTo, { replace: true })}
+        onLogout={onLogout}
+      />
+    </div>
   );
 }
 

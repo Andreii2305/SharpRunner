@@ -2,7 +2,7 @@
   max-width: 860px;
   margin: 0 auto;
   color: #25364a;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--sr-font-ui, system-ui, sans-serif);
 }
 
 .header {
@@ -141,7 +141,7 @@
   padding: 18px;
   overflow-x: auto;
   color: #ecf3f8;
-  font: 14px/1.65 Consolas, "SFMono-Regular", monospace;
+  font: 14px/1.65 var(--sr-font-code, Consolas, monospace);
   tab-size: 4;
 }
 

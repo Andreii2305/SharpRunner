@@ -81,7 +81,6 @@ function StudentLeaderboardPage() {
       <main className={styles.main}>
         <section className={styles.hero}>
           <div>
-            <div className={styles.eyebrow}>Class Leaderboard</div>
             <h1 className={styles.title}>
               {classroom
                 ? `${classroom.className} ${classroom.section}`
@@ -112,29 +111,29 @@ function StudentLeaderboardPage() {
           </div>
         </section>
 
-        <section className={styles.summaryGrid}>
-          <div className={styles.summaryCard}>
-            <div className={styles.summaryLabel}>Your rank</div>
-            <div className={styles.summaryValue}>
+        <dl className={styles.summaryBar} aria-label="Your leaderboard summary">
+          <div className={styles.summaryItem}>
+            <dt>Your rank</dt>
+            <dd>
               {currentUserRank ? `#${currentUserRank}` : "-"}
-            </div>
-            <div className={styles.summarySub}>
+            </dd>
+            <span>
               {classSize > 0 ? `out of ${classSize} students` : "No class data yet"}
-            </div>
+            </span>
           </div>
-          <div className={styles.summaryCard}>
-            <div className={styles.summaryLabel}>Your XP</div>
-            <div className={styles.summaryValue}>
+          <div className={styles.summaryItem}>
+            <dt>Your XP</dt>
+            <dd>
               {(myEntry?.xp ?? 0).toLocaleString()}
-            </div>
-            <div className={styles.summarySub}>Saved progress only</div>
+            </dd>
+            <span>Saved progress only</span>
           </div>
-          <div className={styles.summaryCard}>
-            <div className={styles.summaryLabel}>Levels cleared</div>
-            <div className={styles.summaryValue}>{myEntry?.levelsCleared ?? 0}</div>
-            <div className={styles.summarySub}>Completed levels</div>
+          <div className={styles.summaryItem}>
+            <dt>Levels cleared</dt>
+            <dd>{myEntry?.levelsCleared ?? 0}</dd>
+            <span>Completed levels</span>
           </div>
-        </section>
+        </dl>
 
         <section className={styles.boardCard}>
           <div className={styles.boardHeader}>

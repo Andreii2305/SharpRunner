@@ -433,22 +433,25 @@ function LessonMapPage() {
         </nav>
 
         {activeRegion === "tutorial" ? (
-          <LessonMap
-            lessonTitle={LESSON_ONE_MAP_CONFIG.lessonTitle}
-            subtitle={LESSON_ONE_MAP_CONFIG.subtitle}
-            description="Complete each assigned level from the point your classroom progress allows."
-            progressPercent={tutorialMetric.progressPercent}
-            progressSummary={tutorialMetric.countText}
-            stages={LESSON_ONE_MAP_CONFIG.stages}
-            nodes={mapNodes}
-            connections={LESSON_ONE_MAP_CONFIG.connections}
-            lessonDetails={LESSON_DETAILS}
-            backgroundImageSrc={LEVEL_ONE_BG_SRC}
-            onExit={() => navigate("/dashboard")}
-            onNodeClick={(node) => { if (node.route) navigate(node.route); }}
-            legendItems={tutorialLegend}
-            showContinue={false}
-          />
+          <>
+            <h1 className={styles.srOnly}>Tutorial curriculum map</h1>
+            <LessonMap
+              lessonTitle={LESSON_ONE_MAP_CONFIG.lessonTitle}
+              subtitle={LESSON_ONE_MAP_CONFIG.subtitle}
+              description="Complete each assigned level from the point your classroom progress allows."
+              progressPercent={tutorialMetric.progressPercent}
+              progressSummary={tutorialMetric.countText}
+              stages={LESSON_ONE_MAP_CONFIG.stages}
+              nodes={mapNodes}
+              connections={LESSON_ONE_MAP_CONFIG.connections}
+              lessonDetails={LESSON_DETAILS}
+              backgroundImageSrc={LEVEL_ONE_BG_SRC}
+              onExit={() => navigate("/dashboard")}
+              onNodeClick={(node) => { if (node.route) navigate(node.route); }}
+              legendItems={tutorialLegend}
+              showContinue={false}
+            />
+          </>
         ) : (
           <div className={styles.arraysLayout}>
             <aside className={styles.arraysInfoPanel}>

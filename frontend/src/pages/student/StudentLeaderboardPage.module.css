@@ -3,8 +3,8 @@
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  background: #f4f6f9;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--sr-color-canvas, #f4f7f9);
+  font-family: var(--sr-font-ui, system-ui, sans-serif);
 }
 
 .main {
@@ -13,7 +13,8 @@
   flex-direction: column;
   gap: 14px;
   min-width: 0;
-  padding: 24px 28px;
+  width: 100%;
+  padding: 28px var(--sr-page-gutter, 32px) 40px;
   overflow-y: auto;
 }
 
@@ -22,26 +23,15 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 18px 20px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  width: min(100%, var(--sr-content-standard, 1160px));
+  margin: 0 auto;
+  padding: 2px 0 8px;
   flex-shrink: 0;
-}
-
-.eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #9ca3af;
-  margin-bottom: 5px;
 }
 
 .title {
   margin: 0;
-  font-size: 24px;
+  font-size: var(--sr-font-size-page-title, 32px);
   line-height: 1.25;
   color: #1e3a5f;
 }
@@ -49,9 +39,9 @@
 .subtitle {
   margin: 6px 0 0;
   max-width: 700px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
-  color: #6b7280;
+  color: var(--sr-color-text-secondary, #526779);
 }
 
 .heroActions {
@@ -95,48 +85,56 @@
   color: #26547c;
 }
 
-.summaryGrid {
+.summaryBar {
+  width: min(100%, var(--sr-content-standard, 1160px));
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  border: 1px solid var(--sr-color-border-subtle, #dce9f0);
+  border-radius: var(--sr-radius-surface-sm, 8px);
+  background: var(--sr-color-surface, #fff);
   flex-shrink: 0;
 }
 
-.summaryCard,
 .boardCard {
   background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--sr-color-border-subtle, #dce9f0);
+  border-radius: var(--sr-radius-surface-sm, 8px);
 }
 
-.summaryCard {
-  padding: 14px 16px;
+.summaryItem {
+  min-width: 0;
+  padding: 12px 16px;
 }
 
-.summaryLabel {
-  font-size: 10px;
-  font-weight: 700;
-  color: #9ca3af;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+.summaryItem + .summaryItem {
+  border-left: 1px solid var(--sr-color-border-subtle, #dce9f0);
 }
 
-.summaryValue {
-  margin-top: 5px;
-  font-size: 22px;
-  line-height: 1.2;
+.summaryItem dt {
+  color: var(--sr-color-text-secondary, #526779);
+  font-size: 12px;
   font-weight: 600;
+}
+
+.summaryItem dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 650;
   color: #1e3a5f;
 }
 
-.summarySub {
-  margin-top: 3px;
-  color: #9ca3af;
-  font-size: 11px;
+.summaryItem span {
+  display: block;
+  margin-top: 2px;
+  color: var(--sr-color-text-muted, #66788a);
+  font-size: 12px;
 }
 
 .boardCard {
+  width: min(100%, var(--sr-content-standard, 1160px));
+  margin: 0 auto;
   padding: 18px 20px;
 }
 
@@ -148,6 +146,10 @@
   margin-bottom: 8px;
 }
 
+.boardHeader > div {
+  min-width: 0;
+}
+
 .boardTitle {
   margin: 0;
   font-size: 15px;
@@ -157,8 +159,9 @@
 
 .boardSub {
   margin: 3px 0 0;
-  color: #9ca3af;
+  color: var(--sr-color-text-muted, #66788a);
   font-size: 11px;
+  overflow-wrap: anywhere;
 }
 
 .boardList {
@@ -224,7 +227,7 @@
 .username {
   margin-top: 2px;
   overflow: hidden;
-  color: #9ca3af;
+  color: var(--sr-color-text-muted, #66788a);
   font-size: 10px;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -247,7 +250,7 @@
   font-size: 9px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #9ca3af;
+  color: var(--sr-color-text-muted, #66788a);
 }
 
 .stateText,
@@ -284,20 +287,35 @@
     padding: 14px 16px 72px;
   }
 
-  .hero {
-    padding: 16px;
-  }
-
   .title {
     font-size: 20px;
   }
 
-  .summaryGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .summaryBar {
+    grid-template-columns: 1fr;
   }
 
-  .summaryCard:last-child {
-    grid-column: 1 / -1;
+  .summaryItem {
+    display: grid;
+    grid-template-columns: minmax(88px, 0.7fr) minmax(0, 1.3fr);
+    align-items: baseline;
+    gap: 2px 12px;
+    padding: 9px 12px;
+  }
+
+  .summaryItem + .summaryItem {
+    border-top: 1px solid var(--sr-color-border-subtle, #dce9f0);
+    border-left: 0;
+  }
+
+  .summaryItem dt {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .summaryItem dd {
+    margin: 0;
+    font-size: 16px;
   }
 
   .primaryButton,
@@ -328,14 +346,6 @@
 }
 
 @media (max-width: 420px) {
-  .summaryGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .summaryCard:last-child {
-    grid-column: auto;
-  }
-
   .heroActions {
     flex-direction: column-reverse;
   }

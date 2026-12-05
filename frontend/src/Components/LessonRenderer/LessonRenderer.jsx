@@ -177,7 +177,7 @@ export default function LessonRenderer({ lesson, classroomId = null, onOpenAttac
           const firstImageIndex = topic.blocks.findIndex((block) => block.type === "image");
           return <section id={topic.anchorId} data-topic-key={topic.navigationKey} ref={(element) => { if (element) topicRefs.current.set(topic.navigationKey, element); else topicRefs.current.delete(topic.navigationKey); }} className={styles.topic} key={topic.navigationKey}>
             <div className={styles.topicKicker}>Topic {index + 1}</div><h2>{topic.title || `Topic ${index + 1}`}</h2>
-            {topic.blocks.map((block, blockIndex) => <TopicBlock block={block} topic={topic} lessonId={lesson.id} classroomId={classroomId} topicKey={topic.navigationKey} blockIndex={blockIndex} eagerImage={index === 0 && blockIndex === firstImageIndex} readOnly={readOnly} enforceAvailability={enforceAvailability} key={block.id} />)}
+            {topic.blocks.map((block, blockIndex) => <TopicBlock block={block} topic={topic} lessonId={lesson.id} classroomId={classroomId} topicKey={topic.navigationKey} blockIndex={blockIndex} eagerImage={index === 0 && blockIndex === firstImageIndex} readOnly={readOnly} enforceAvailability={enforceAvailability} key={block.id ?? `${topic.navigationKey}-${block.type}-${blockIndex}`} />)}
           </section>;
         })}
         {!topics.length && <p className={styles.emptyContent}>No structured lesson content is recorded.</p>}

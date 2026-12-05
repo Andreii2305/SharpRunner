@@ -9,8 +9,8 @@
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  background: #f4f6f9;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--sr-color-canvas, #f4f7f9);
+  font-family: var(--sr-font-ui, system-ui, sans-serif);
 }
 
 .main {
@@ -133,15 +133,21 @@
 
 /* Next step */
 .nextStepPanel {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 380px);
   align-items: center;
-  justify-content: flex-start;
   gap: 24px;
-  padding: 20px 22px;
+  padding: 16px 18px 16px 22px;
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-left: 4px solid #26547c;
   border-radius: 12px;
+}
+
+.nextStepContent {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
 }
 
 .nextStep_error,
@@ -154,6 +160,7 @@
 }
 
 .nextStepCopy {
+  flex: 1;
   min-width: 0;
 }
 
@@ -179,12 +186,43 @@
   line-height: 1.5;
 }
 
+.nextStepProgress {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--sr-color-text-secondary, #526779);
+  font-size: 12px;
+}
+
+.nextStepProgress strong {
+  color: var(--sr-color-action-primary, #1769aa);
+  font-size: 14px;
+}
+
 .nextStepActions {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
-  margin-left: 8px;
+  margin-left: 0;
+}
+
+.nextStepArtwork {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #b8c6d4;
+  border-radius: 8px;
+  background: #d9e9e6;
+  aspect-ratio: 1026 / 572;
+}
+
+.nextStepArtwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
 }
 
 .nextStepPrimary,
@@ -1121,11 +1159,10 @@
 
 .announcementModalCard {
   width: min(520px, 100%);
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 16px 34px rgba(17, 24, 39, 0.2);
-  padding: 16px 18px;
+}
+
+.announcementModalBody {
+  padding-top: 16px;
 }
 
 .announcementModalHeader {
@@ -1182,6 +1219,12 @@
 }
 
 @media (max-width: 900px) {
+  .nextStepPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nextStepArtwork {
+    display: none;
+  }
   .bottomRow {
     grid-template-columns: 1fr;
   }
@@ -1196,14 +1239,13 @@
     padding: 14px 14px calc(104px + env(safe-area-inset-bottom));
   }
   .lessonGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .headerName {
     font-size: 16px;
   }
   .nextStepPanel {
     align-items: flex-start;
-    flex-direction: column;
     gap: 16px;
   }
   .nextStepActions {
@@ -1260,6 +1302,12 @@
   .nextStepPanel {
     padding-right: 16px;
     padding-left: 16px;
+  }
+}
+
+@media (max-width: 350px) {
+  .lessonGrid {
+    grid-template-columns: 1fr;
   }
 }
 

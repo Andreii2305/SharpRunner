@@ -373,12 +373,12 @@ export default class MethodsAntingAntingPowerScene extends Phaser.Scene {
     }).setOrigin(0.5).setDepth(2.2);
   }
 
-  onCodeEvaluated({ levelNumber, isCorrect, sourceCode }) {
+  onCodeEvaluated({ levelNumber, isCorrect, message, sourceCode }) {
     if (Number(levelNumber) !== LEVEL_NUMBER) return;
     this.lastSourceCode = sourceCode ?? "";
     this.resetAttempt();
     if (isCorrect) this.runPowerSequence(true);
-    else this.runPowerSequence(false);
+    else this.runPowerSequence(false, message);
   }
 
   onDialogueClosed({ levelNumber }) {
@@ -386,7 +386,7 @@ export default class MethodsAntingAntingPowerScene extends Phaser.Scene {
     this.playOpeningPreview();
   }
 
-  runPowerSequence(isCorrect) {
+  runPowerSequence(isCorrect, failureMessage) {
     this.playSfx?.("energyCharge");
     const power = isCorrect ? TARGET_POWER : this.extractComputedPower(this.lastSourceCode);
     const visiblePower = Number.isFinite(power) ? Phaser.Math.Clamp(power, 0, 12) : 0;
@@ -415,7 +415,7 @@ export default class MethodsAntingAntingPowerScene extends Phaser.Scene {
       this.schedule(1360, () => this.launchShadow(true));
       return;
     }
-    this.schedule(980, () => this.launchShadow(false));
+    this.schedule(980, () => this.launchShadow(false, failureMessage));
   }
 
   showArgumentFlow(isCorrect) {
@@ -521,7 +521,7 @@ export default class MethodsAntingAntingPowerScene extends Phaser.Scene {
     }
   }
 
-  launchShadow(isCorrect) {
+  launchShadow(isCorrect, failureMessage) {
     const targetX = isCorrect ? this.impactPoint.x : this.spawnPoint.x + 32;
     const targetY = isCorrect ? this.impactPoint.y - 54 : this.spawnPoint.y - 52;
     if (this.cache.audio.exists("methods_9_magicbeam_sound")) {
@@ -549,7 +549,7 @@ export default class MethodsAntingAntingPowerScene extends Phaser.Scene {
       ease: "Sine.easeIn",
       onComplete: () => {
         if (isCorrect) this.pauseOnShieldImpact();
-        else this.failShield();
+        else this.failShield(failureMessage);
       },
     });
   }
@@ -717,7 +717,7 @@ export default class MethodsAntingAntingPowerScene extends Phaser.Scene {
     });
   }
 
-  failShield() {
+  failShield(message) {
     this.playSfx?.("impactSoft");
     this.powerText.setText("not enough power").setColor("#ffb8c0");
     this.shadow.setAlpha(0).stop();
@@ -728,6 +728,11 @@ export default class MethodsAntingAntingPowerScene extends Phaser.Scene {
       this.sequenceMode = "idle";
       this.player.play("methods-9-player-idle", true);
       this.resetAttempt();
+      gameEvents.emit(GAME_LEVEL_OUTCOME, {
+        levelNumber: LEVEL_NUMBER,
+        status: "failure",
+        message,
+      });
     });
   }
 

@@ -375,6 +375,11 @@ export default class MethodsShrineOfferingScene extends Phaser.Scene {
           if (this.sequenceMode !== "idle") return;
           this.statusText.setText("empty").setColor("#d9f3ff").setAlpha(1);
           this.parameterText.setText("PlaceOffering(?)").setColor("#f3e6c4");
+          gameEvents.emit(GAME_LEVEL_OUTCOME, {
+            levelNumber: LEVEL_NUMBER,
+            status: "failure",
+            message,
+          });
         });
       },
     });

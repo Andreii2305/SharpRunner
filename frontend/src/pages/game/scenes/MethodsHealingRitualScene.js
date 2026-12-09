@@ -457,13 +457,13 @@ export default class MethodsHealingRitualScene extends Phaser.Scene {
     });
   }
 
-  onCodeEvaluated({ levelNumber, isCorrect, sourceCode }) {
+  onCodeEvaluated({ levelNumber, isCorrect, message, sourceCode }) {
     if (Number(levelNumber) !== LEVEL_NUMBER) return;
     if (["preview", "healing", "failed", "complete"].includes(this.sequenceMode)) return;
     this.lastSourceCode = sourceCode ?? "";
     this.resetAttempt();
     if (isCorrect) this.runHealingSequence();
-    else this.runFailedHealingSequence();
+    else this.runFailedHealingSequence(message);
   }
 
   playOpeningAttack() {
@@ -581,7 +581,7 @@ export default class MethodsHealingRitualScene extends Phaser.Scene {
     this.schedule(2920, () => this.finishSuccess());
   }
 
-  runFailedHealingSequence() {
+  runFailedHealingSequence(message) {
     this.sequenceMode = "failed";
     this.stopCriticalPulse();
     const guessedHealing = this.extractComputedHealing(this.lastSourceCode);
@@ -597,7 +597,14 @@ export default class MethodsHealingRitualScene extends Phaser.Scene {
       this.diwata.playAnimation("hurt", "right");
       this.player.play("methods-10-player-hurt", true);
     });
-    this.schedule(1740, () => this.resetAttempt());
+    this.schedule(1740, () => {
+      this.resetAttempt();
+      gameEvents.emit(GAME_LEVEL_OUTCOME, {
+        levelNumber: LEVEL_NUMBER,
+        status: "failure",
+        message,
+      });
+    });
   }
 
   startCriticalPulse() {

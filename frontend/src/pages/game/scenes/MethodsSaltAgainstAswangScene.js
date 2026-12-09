@@ -282,12 +282,12 @@ export default class MethodsSaltAgainstAswangScene extends Phaser.Scene {
     });
   }
 
-  onCodeEvaluated({ levelNumber, isCorrect, sourceCode }) {
+  onCodeEvaluated({ levelNumber, isCorrect, message, sourceCode }) {
     if (Number(levelNumber) !== LEVEL_NUMBER) return;
     this.lastSourceCode = sourceCode ?? "";
     this.resetAttempt();
     if (isCorrect) this.startThrow(REQUIRED_SALT_AMOUNT, true);
-    else this.startThrow(this.extractSaltAmount(this.lastSourceCode), false);
+    else this.startThrow(this.extractSaltAmount(this.lastSourceCode), false, message);
   }
 
   onDialogueClosed({ levelNumber }) {
@@ -295,7 +295,7 @@ export default class MethodsSaltAgainstAswangScene extends Phaser.Scene {
     this.playOpeningPreview();
   }
 
-  startThrow(amount, isCorrect) {
+  startThrow(amount, isCorrect, failureMessage) {
     this.playSfx?.("magicPulse");
     this.sequenceMode = "throwing";
     const displayAmount = Number.isFinite(amount) ? amount : "?";
@@ -306,7 +306,7 @@ export default class MethodsSaltAgainstAswangScene extends Phaser.Scene {
     this.panTo(this.aswangPoint.x - 110, 520);
     if (isCorrect) this.highlightTargetMarker();
     this.createThrowArc(target, isCorrect);
-    this.schedule(260, () => this.throwSaltParticles(amount, isCorrect));
+    this.schedule(260, () => this.throwSaltParticles(amount, isCorrect, failureMessage));
   }
 
   highlightTargetMarker() {
@@ -352,7 +352,7 @@ export default class MethodsSaltAgainstAswangScene extends Phaser.Scene {
     });
   }
 
-  throwSaltParticles(amount, isCorrect) {
+  throwSaltParticles(amount, isCorrect, failureMessage) {
     const target = this.resolveThrowTarget(amount, isCorrect);
     const particles = [];
     for (let index = 0; index < 26; index += 1) {
@@ -390,7 +390,7 @@ export default class MethodsSaltAgainstAswangScene extends Phaser.Scene {
     }
     this.schedule(760, () => {
       if (isCorrect) this.hitAswang();
-      else this.failThrow(amount);
+      else this.failThrow(amount, failureMessage);
     });
   }
 
@@ -429,7 +429,7 @@ export default class MethodsSaltAgainstAswangScene extends Phaser.Scene {
     });
   }
 
-  failThrow(amount) {
+  failThrow(amount, message) {
     this.amountText.setAlpha(0);
     this.callText.setText(Number.isFinite(amount) && amount > REQUIRED_SALT_AMOUNT ? "too much" : "too weak").setColor("#ffb8c0");
     const target = this.resolveThrowTarget(amount, false);
@@ -451,6 +451,11 @@ export default class MethodsSaltAgainstAswangScene extends Phaser.Scene {
       this.player.play("methods-8-player-idle", true);
       this.sequenceMode = "idle";
       this.panTo(this.spawnPoint.x, 420);
+      gameEvents.emit(GAME_LEVEL_OUTCOME, {
+        levelNumber: LEVEL_NUMBER,
+        status: "failure",
+        message,
+      });
     });
   }
 

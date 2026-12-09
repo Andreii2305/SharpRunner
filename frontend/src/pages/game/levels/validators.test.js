@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   createBakunawaFinaleValidator,
+  createPredefinedVoidMethodArgumentValidator,
   createStringArrayTraversalValidator,
 } from "./validators.js";
 
@@ -45,6 +46,33 @@ namespace SharpRunner {
     }
   }
 }`;
+
+test("Salt Against the Aswang reports every relevant invalid call shape and accepts only one ThrowSalt(5) call", () => {
+  const saltValidator = createPredefinedVoidMethodArgumentValidator({
+    methodName: "ThrowSalt",
+    expectedArgument: "5",
+    wrongArgumentMessage: "The aswang is at marker 5. Call ThrowSalt(5);",
+  });
+  const cases = [
+    [program("static void ThrowSalt(int amount) {}", ""), "Call ThrowSalt(5); exactly once inside Main."],
+    [program("static void ThrowSalt(int amount) {}", "ThrowSalt(3);"), "The aswang is at marker 5. Call ThrowSalt(5);"],
+    [program("static void ThrowSalt(int amount) {}", "ThrowSalt(6);"), "The aswang is at marker 5. Call ThrowSalt(5);"],
+    [program("static void ThrowSalt(int amount) {}", "ThrowSalt(5); ThrowSalt(5);"), "Call ThrowSalt(5); exactly once inside Main."],
+    [program("static void ThrowSalt(int amount) {}", "TossSalt(5);"), "Call ThrowSalt(5); exactly once inside Main."],
+    [program("static void ThrowSalt(int amount) {}", "ThrowSalt(\"5\");"), "The aswang is at marker 5. Call ThrowSalt(5);"],
+    ["using System; class Program {", "Keep static void Main(string[] args) in the program."],
+  ];
+
+  for (const [sourceCode, expectedMessage] of cases) {
+    const result = saltValidator(sourceCode);
+    assert.equal(result.isCorrect, false);
+    assert.equal(result.message, expectedMessage);
+  }
+
+  const valid = saltValidator(program("static void ThrowSalt(int amount) {}", "ThrowSalt(5);"));
+  assert.equal(valid.isCorrect, true);
+  assert.equal(valid.payload.values.argument, "5");
+});
 
 test("finale validator reports phase 1 when the seal array is missing", () => {
   const result = validator(program());

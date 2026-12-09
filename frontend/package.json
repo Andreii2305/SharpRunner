@@ -21,7 +21,7 @@
     "test:validators": "node src/pages/game/levels/validators.test.js",
     "test:uploads": "node src/utils/uploadPolicy.test.js",
     "test:levels": "node scripts/audit-levels.mjs",
-    "test:scenes": "node src/pages/game/scenes/MethodsSaltAgainstAswangScene.test.js",
+    "test:scenes": "node src/pages/game/scenes/MethodsShrineOfferingScene.test.js && node src/pages/game/scenes/MethodsSaltAgainstAswangScene.test.js && node src/pages/game/scenes/MethodsAntingAntingPowerScene.test.js && node src/pages/game/scenes/MethodsHealingRitualScene.test.js",
     "test:assets": "node scripts/audit-assets.mjs",
     "test:practice-state": "node src/Components/PracticeCompiler/practiceCompilerState.test.js",
     "test:practice-content": "node scripts/audit-practice-content.mjs",
